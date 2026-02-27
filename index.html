@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PulseGuard AI</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 40px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+    <h2>Enter Details</h2>
+
+    <input type="text" id="name" placeholder="Enter Name"><br>
+    <input type="number" id="age" placeholder="Enter Age"><br>
+
+    <button onclick="goToDashboard()">Next</button>
+</div>
+
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="dashboard">
+    <h2>Health Dashboard</h2>
+
+    <input type="number" id="bp" placeholder="Blood Pressure"><br>
+    <input type="number" id="pulse" placeholder="Pulse Rate"><br>
+    <input type="number" id="heart" placeholder="Heart Rate"><br>
+    <input type="number" id="sugar" placeholder="Sugar Level"><br>
+
+    <button onclick="analyzeHealth()">Analyze Health</button>
+
+    <h3 id="result"></h3>
+</div>
+
+
+<script>
+
+function goToDashboard() {
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+
+    if(name === "" || age === "") {
+        alert("Please enter Name and Age");
+        return;
+    }
+
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+}
+
+
+function analyzeHealth() {
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let bp = parseInt(document.getElementById("bp").value);
+    let pulse = parseInt(document.getElementById("pulse").value);
+    let heart = parseInt(document.getElementById("heart").value);
+    let sugar = parseInt(document.getElementById("sugar").value);
+
+    let message = "Health Report for " + name + " (Age " + age + ")\n\n";
+
+    message += bp > 140 ? "High BP\n" : "BP Normal\n";
+    message += (pulse < 60 || pulse > 100) ? "Pulse Abnormal\n" : "Pulse Normal\n";
+    message += (heart < 60 || heart > 100) ? "Heart Rate Abnormal\n" : "Heart Rate Normal\n";
+    message += sugar > 140 ? "Sugar High\n" : "Sugar Normal\n";
+
+    document.getElementById("result").innerText = message;
+}
+
+</script>
+
+</body>
+</html>
